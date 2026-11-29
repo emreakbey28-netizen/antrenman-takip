@@ -5,575 +5,393 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#000000" />
   <title>Antrenman Takip</title>
   <style>
     :root {
-      --bg: #000000;
-      --card: #161618;
-      --card-2: #222226;
-      --text: #ffffff;
-      --muted: #98989f;
-      --accent: #ff9f0a;
-      --danger: #ff453a;
-      --ok: #30d158;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #0b0d12;
+      --card: #141821;
+      --card-2: #1c2230;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #3b82f6;
+      --danger: #ef4444;
+      --ok: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 96px;
+      padding-bottom: 84px;
     }
-
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      z-index: 10;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    h1 { margin: 0; font-size: 18px; font-weight: 700; }
     button {
       border: none;
       border-radius: 10px;
-      padding: 9px 13px;
+      padding: 9px 12px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       color: var(--text);
       background: var(--card-2);
     }
-
-    button.primary {
-      background: var(--accent);
-      color: #000000;
-    }
-
-    button.danger {
-      background: rgba(255, 69, 58, 0.18);
-      color: var(--danger);
-    }
-
-    button.ok {
-      background: rgba(48, 209, 88, 0.18);
-      color: var(--ok);
-    }
-
-    button.small {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    main {
-      padding: 16px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .list-card {
+    button.primary { background: var(--accent); color: #fff; }
+    button.danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    button.ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    main { padding: 14px 16px; max-width: 720px; margin: 0 auto; }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
     }
-
-    .list-title {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .list-sub {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .row-actions {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .exercise-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .exercise-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .exercise-name {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .prev-bar {
-      background: var(--card-2);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .prev-text {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    table {
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    input {
       width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 10px;
-    }
-
-    th, td {
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    input[type="number"], input[type="text"] {
-      width: 100%;
-      background: var(--card-2);
+      background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
+      border-radius: 9px;
+      padding: 8px 10px;
       font-size: 15px;
-      text-align: center;
     }
-
-    input[type="text"] {
-      text-align: left;
-    }
-
-    .history-box {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .history-item {
-      margin-top: 5px;
-      color: #d1d1d6;
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 40px 16px;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .modal h3 {
-      margin: 0 0 12px;
-      font-size: 18px;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; align-items: center; margin-top: 8px; }
+    .set-item {
+      display: grid;
+      grid-template-columns: 54px 1fr 1fr auto;
       gap: 8px;
-      margin-top: 14px;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header id="appHeader">
-    <div class="header-left">
-      <button id="backBtn" class="small" style="display:none;" onclick="goBack()">← Geri</button>
-      <h1 id="headerTitle">Klasörlerim</h1>
-    </div>
-    <div id="headerActions" class="row-actions"></div>
-  </header>
-
-  <main id="appMain"></main>
-
-  <div id="promptModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 id="promptTitle"></h3>
-      <input type="text" id="promptInput" />
-      <div class="modal-footer">
-        <button onclick="closePrompt()">İptal</button>
-        <button class="primary" onclick="confirmPrompt()">Kaydet</button>
-      </div>
-    </div>
-  </div>
+  <header id="topBar"></header>
+  <main id="app"></main>
 
   <script>
     const STORAGE_KEY = "antrenman_takip_v1";
-    const MAX_HISTORY = 3;
 
-    let state = loadState();
-    let view = { level: "folders", folderId: null, workoutId: null };
-    let promptCallback = null;
-
-    function defaultState() {
+    function defaultData() {
       return {
         folders: [
           {
-            id: "f_ppl",
+            id: "f-ppl",
             name: "Push / Pull / Legs",
             workouts: [
               {
-                id: "w_push",
+                id: "w-push",
                 name: "Push",
-                exercises: [
+                sessions: [
                   {
-                    id: "e_inc",
-                    name: "Incline Machine Press",
-                    currentSets: [{ kg: "", reps: "" }, { kg: "", reps: "" }, { kg: "", reps: "" }],
-                    history: []
+                    id: "s-1",
+                    date: new Date().toISOString().slice(0, 10),
+                    exercises: [
+                      {
+                        id: "e-1",
+                        name: "Incline Machine Press",
+                        sets: [
+                          { kg: 60, reps: 10 },
+                          { kg: 65, reps: 8 }
+                        ]
+                      }
+                    ]
                   }
                 ]
-              }
+              },
+              { id: "w-pull", name: "Pull", sessions: [] },
+              { id: "w-legs", name: "Legs", sessions: [] }
             ]
           }
         ]
       };
     }
 
-    function loadState() {
+    function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
+        if (!raw) return defaultData();
         const parsed = JSON.parse(raw);
-        return parsed && Array.isArray(parsed.folders) ? parsed : defaultState();
-      } catch {
-        return defaultState();
+        if (!parsed || !Array.isArray(parsed.folders)) return defaultData();
+        return parsed;
+      } catch (e) {
+        return defaultData();
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let state = loadData();
+    let view = { level: "folders", folderId: null, workoutId: null, sessionId: null };
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function uid(prefix) {
-      return prefix + "_" + Math.random().toString(36).slice(2, 9);
-    }
-
-    function openPrompt(title, defaultValue, onConfirm) {
-      document.getElementById("promptTitle").textContent = title;
-      const input = document.getElementById("promptInput");
-      input.value = defaultValue || "";
-      promptCallback = onConfirm;
-      document.getElementById("promptModal").classList.add("open");
-      setTimeout(() => input.focus(), 40);
-    }
-
-    function closePrompt() {
-      document.getElementById("promptModal").classList.remove("open");
-      promptCallback = null;
-    }
-
-    function confirmPrompt() {
-      const val = document.getElementById("promptInput").value.trim();
-      const cb = promptCallback;
-      closePrompt();
-      if (cb && val) cb(val);
-    }
-
-    function goBack() {
-      if (view.level === "workout") {
-        view = { level: "folder", folderId: view.folderId, workoutId: null };
-      } else if (view.level === "folder") {
-        view = { level: "folders", folderId: null, workoutId: null };
-      }
-      render();
-    }
-
-    function getFolder() {
-      return state.folders.find(f => f.id === view.folderId);
-    }
-
-    function getWorkout() {
-      const f = getFolder();
-      return f ? f.workouts.find(w => w.id === view.workoutId) : null;
+      return prefix + "-" + Math.random().toString(36).slice(2, 8);
     }
 
     function render() {
-      const backBtn = document.getElementById("backBtn");
-      const titleEl = document.getElementById("headerTitle");
-      const actionsEl = document.getElementById("headerActions");
-      const mainEl = document.getElementById("appMain");
+      const topBar = document.getElementById("topBar");
+      const app = document.getElementById("app");
+      if (!topBar || !app) return;
 
       if (view.level === "folders") {
-        backBtn.style.display = "none";
-        titleEl.textContent = "Klasörlerim";
-        actionsEl.innerHTML = `<button class="primary small" onclick="addFolder()">+ Klasör</button>`;
-
-        if (state.folders.length === 0) {
-          mainEl.innerHTML = `<div class="empty">Henüz klasör yok. Sağ üstteki <b>+ Klasör</b> ile ekleyebilirsin.</div>`;
-          return;
-        }
-
-        mainEl.innerHTML = state.folders.map(f => `
-          <div class="list-card" onclick="openFolder('${f.id}')">
-            <div>
-              <div class="list-title">${escapeHtml(f.name)}</div>
-              <div class="list-sub">${f.workouts.length} antrenman</div>
-            </div>
-            <div class="row-actions" onclick="event.stopPropagation()">
-              <button class="small" onclick="renameFolder('${f.id}')">Ad</button>
-              <button class="small danger" onclick="deleteFolder('${f.id}')">Sil</button>
-            </div>
-          </div>
-        `).join("");
-        return;
-      }
-
-      if (view.level === "folder") {
-        const folder = getFolder();
-        if (!folder) { view.level = "folders"; return render(); }
-        backBtn.style.display = "inline-block";
-        titleEl.textContent = folder.name;
-        actionsEl.innerHTML = `<button class="primary small" onclick="addWorkout()">+ Antrenman</button>`;
-
-        if (folder.workouts.length === 0) {
-          mainEl.innerHTML = `<div class="empty">Bu klasörde antrenman yok. <b>+ Antrenman</b> ile ekle.</div>`;
-          return;
-        }
-
-        mainEl.innerHTML = folder.workouts.map(w => `
-          <div class="list-card" onclick="openWorkout('${w.id}')">
-            <div>
-              <div class="list-title">${escapeHtml(w.name)}</div>
-              <div class="list-sub">${w.exercises.length} hareket</div>
-            </div>
-            <div class="row-actions" onclick="event.stopPropagation()">
-              <button class="small" onclick="renameWorkout('${w.id}')">Ad</button>
-              <button class="small danger" onclick="deleteWorkout('${w.id}')">Sil</button>
-            </div>
-          </div>
-        `).join("");
-        return;
-      }
-
-      const workout = getWorkout();
-      if (!workout) { view.level = "folder"; return render(); }
-      backBtn.style.display = "inline-block";
-      titleEl.textContent = workout.name;
-      actionsEl.innerHTML = `<button class="primary small" onclick="addExercise()">+ Hareket</button>`;
-
-      if (workout.exercises.length === 0) {
-        mainEl.innerHTML = `<div class="empty">Henüz hareket yok. <b>+ Hareket</b> ile ekleyebilirsin.</div>`;
-        return;
-      }
-
-      mainEl.innerHTML = workout.exercises.map((ex, exIdx) => {
-        const latest = ex.history[0];
-        const prevSummary = latest
-          ? latest.sets.map((s, i) => `S${i + 1}: ${s.kg || 0}kg×${s.reps || 0}`).join(" • ")
-          : "Önceki kayıt yok";
-
-        const rowsHtml = ex.currentSets.map((set, sIdx) => `
-          <tr>
-            <td>${sIdx + 1}</td>
-            <td><input type="number" step="0.5" inputmode="decimal" value="${set.kg}" placeholder="kg" onchange="updateSet(${exIdx}, ${sIdx}, 'kg', this.value)" /></td>
-            <td><input type="number" inputmode="numeric" value="${set.reps}" placeholder="tekrar" onchange="updateSet(${exIdx}, ${sIdx}, 'reps', this.value)" /></td>
-            <td><button class="small danger" onclick="removeSetRow(${exIdx}, ${sIdx})">×</button></td>
-          </tr>
-        `).join("");
-
-        const historyHtml = ex.history.length > 0
-          ? ex.history.map(h => `
-              <div class="history-item">
-                <b>${h.date}:</b> ${h.sets.map((s, i) => `S${i + 1}: ${s.kg \vert{}\vert{} 0}kg×${s.reps || 0}`).join(" • ")}
-              </div>
-            `).join("")
-          : `<div class="history-item">Henüz kaydedilmiş antrenman yok.</div>`;
-
-        return `
-          <div class="exercise-card">
-            <div class="exercise-head">
-              <div class="exercise-name">${escapeHtml(ex.name)}</div>
-              <div class="row-actions">
-                <button class="small" onclick="renameExercise(${exIdx})">Ad</button>
-                <button class="small danger" onclick="deleteExercise(${exIdx})">Sil</button>
-              </div>
-            </div>
-
-            <div class="prev-bar">
-              <div>
-                <div>Son Kayıt:</div>
-                <div class="prev-text">${prevSummary}</div>
-              </div>
-              ${latest ? `<button class="small" onclick="copyLastSets(${exIdx})">Kopyala</button>` : ""}
-            </div>
-
-            <table>
-              <thead>
-                <tr>
-                  <th>Set</th>
-                  <th>Kg</th>
-                  <th>Tekrar</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-
-            <div class="row-actions">
-              <button class="small" onclick="addSetRow(${exIdx})">+ Set Ekle</button>
-              <button class="small ok" onclick="finishExerciseSession(${exIdx})">Antrenmanı Kaydet</button>
-            </div>
-
-            <div class="history-box">
-              <div>Geçmiş (Son ${MAX_HISTORY} kayıt):</div>
-              ${historyHtml}
-            </div>
-          </div>
+        topBar.innerHTML = `
+          <h1>Klasörlerim</h1>
+          <button class="primary" onclick="addFolder()">+ Klasör</button>
         `;
-      }).join("");
+        if (state.folders.length === 0) {
+          app.innerHTML = `<div class="card"><p class="muted">Henüz klasör yok. Sağ üstten + Klasör ile ekle.</p></div>`;
+          return;
+        }
+        app.innerHTML = state.folders.map(f => `
+          <div class="card">
+            <div class="row">
+              <div>
+                <div style="font-weight:700;font-size:16px;">${escapeHtml(f.name)}</div>
+                <div class="muted">${(f.workouts || []).length} antrenman</div>
+              </div>
+              <div class="row">
+                <button class="primary" onclick="openFolder('${f.id}')">Aç</button>
+                <button class="danger" onclick="deleteFolder('${f.id}')">Sil</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      const folder = state.folders.find(f => f.id === view.folderId);
+      if (!folder) { view.level = "folders"; return render(); }
+
+      if (view.level === "workouts") {
+        topBar.innerHTML = `
+          <button onclick="goFolders()">← Klasörler</button>
+          <h1>${escapeHtml(folder.name)}</h1>
+          <button class="primary" onclick="addWorkout()">+ Antrenman</button>
+        `;
+        app.innerHTML = (folder.workouts || []).map(w => `
+          <div class="card">
+            <div class="row">
+              <div>
+                <div style="font-weight:700;font-size:16px;">${escapeHtml(w.name)}</div>
+                <div class="muted">${(w.sessions || []).length} kayıtlı seans</div>
+              </div>
+              <div class="row">
+                <button class="primary" onclick="openWorkout('${w.id}')">Aç</button>
+                <button class="danger" onclick="deleteWorkout('${w.id}')">Sil</button>
+              </div>
+            </div>
+          </div>
+        `).join("") || `<div class="card"><p class="muted">Bu klasörde antrenman yok.</p></div>`;
+        return;
+      }
+
+      const workout = (folder.workouts || []).find(w => w.id === view.workoutId);
+      if (!workout) { view.level = "workouts"; return render(); }
+
+      if (view.level === "sessions") {
+        topBar.innerHTML = `
+          <button onclick="goWorkouts()">← ${escapeHtml(folder.name)}</button>
+          <h1>${escapeHtml(workout.name)}</h1>
+          <button class="primary" onclick="startSession()">+ Yeni Seans</button>
+        `;
+        app.innerHTML = (workout.sessions || []).map((s, idx) => `
+          <div class="card">
+            <div class="row">
+              <div>
+                <div style="font-weight:700;">Seans #${idx + 1} <span class="pill">${escapeHtml(s.date || "")}</span></div>
+                <div class="muted">${(s.exercises || []).length} hareket</div>
+              </div>
+              <div class="row">
+                <button class="primary" onclick="openSession('${s.id}')">Aç</button>
+                <button class="danger" onclick="deleteSession('${s.id}')">Sil</button>
+              </div>
+            </div>
+          </div>
+        `).join("") || `<div class="card"><p class="muted">Henüz seans yok. + Yeni Seans ile başla.</p></div>`;
+        return;
+      }
+
+      const session = (workout.sessions || []).find(s => s.id === view.sessionId);
+      if (!session) { view.level = "sessions"; return render(); }
+
+      topBar.innerHTML = `
+        <button onclick="goSessions()">← Seanslar</button>
+        <h1>${escapeHtml(workout.name)}</h1>
+        <button class="primary" onclick="addExercise()">+ Hareket</button>
+      `;
+
+      app.innerHTML = (session.exercises || []).map(ex => `
+        <div class="card">
+          <div class="row" style="margin-bottom:8px;">
+            <strong style="font-size:16px;">${escapeHtml(ex.name)}</strong>
+            <div class="row">
+              <button class="ok" onclick="addSet('${ex.id}')">+ Set</button>
+              <button class="danger" onclick="deleteExercise('${ex.id}')">Sil</button>
+            </div>
+          </div>
+          ${(ex.sets || []).map((st, i) => `
+            <div class="set-item">
+              <span class="muted">Set ${i + 1}</span>
+              <input type="number" step="0.5" value="${st.kg}" onchange="updateSet('${ex.id}', ${i}, 'kg', this.value)" placeholder="Kg" />
+              <input type="number" value="${st.reps}" onchange="updateSet('${ex.id}', ${i}, 'reps', this.value)" placeholder="Tekrar" />
+              <button class="danger" onclick="deleteSet('${ex.id}', ${i})">×</button>
+            </div>
+          `).join("")}
+        </div>
+      `).join("") || `<div class="card"><p class="muted">Henüz hareket yok. Sağ üstten + Hareket ekle.</p></div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function addFolder() {
-      openPrompt("Yeni Klasör Adı", "", name => {
-        state.folders.push({ id: uid("f"), name, workouts: [] });
-        saveState();
-        render();
-      });
+      const name = prompt("Klasör adı:");
+      if (!name || !name.trim()) return;
+      state.folders.push({ id: uid("f"), name: name.trim(), workouts: [] });
+      saveData(); render();
     }
-
-    function renameFolder(id) {
-      const f = state.folders.find(x => x.id === id);
-      if (!f) return;
-      openPrompt("Klasör Adını Değiştir", f.name, name => {
-        f.name = name;
-        saveState();
-        render();
-      });
-    }
-
     function deleteFolder(id) {
-      state.folders = state.folders.filter(x => x.id !== id);
-      saveState();
-      render();
+      if (!confirm("Klasör silinsin mi?")) return;
+      state.folders = state.folders.filter(f => f.id !== id);
+      saveData(); render();
     }
-
-    function openFolder(id) {
-      view = { level: "folder", folderId: id, workoutId: null };
-      render();
-    }
+    function openFolder(id) { view = { level: "workouts", folderId: id, workoutId: null, sessionId: null }; render(); }
+    function goFolders() { view = { level: "folders", folderId: null, workoutId: null, sessionId: null }; render(); }
 
     function addWorkout() {
-      const f = getFolder();
-      if (!f) return;
-      openPrompt("Yeni Antrenman Adı", "", name => {
-        f.workouts.push({ id: uid("w"), name, exercises: [] });
-        saveState();
-        render();
-      });
+      const folder = state.folders.find(f => f.id === view.folderId);
+      if (!folder) return;
+      const name = prompt("Antrenman adı (ör. Push, Pull, Legs):");
+      if (!name || !name.trim()) return;
+      folder.workouts.push({ id: uid("w"), name: name.trim(), sessions: [] });
+      saveData(); render();
     }
-
-    function renameWorkout(id) {
-      const f = getFolder();
-      const w = f && f.workouts.find(x => x.id === id);
-      if (!w) return;
-      openPrompt("Antrenman Adını Değiştir", w.name, name => {
-        w.name = name;
-        saveState();
-        render();
-      });
-    }
-
     function deleteWorkout(id) {
-      const f = getFolder();
-      if (!f) return;
-      f.workouts = f.workouts.filter(x => x.id !== id);
-      saveState();
-      render();
+      const folder = state.folders.find(f => f.id === view.folderId);
+      if (!folder || !confirm("Antrenman silinsin mi?")) return;
+      folder.workouts = folder.workouts.filter(w => w.id !== id);
+      saveData(); render();
     }
+    function openWorkout(id) { view.level = "sessions"; view.workoutId = id; render(); }
+    function goWorkouts() { view.level = "workouts"; view.workoutId = null; render(); }
 
-    function openWorkout(id) {
-      view = { level: "workout", folderId: view.folderId, workoutId: id };
-      render();
+    function startSession() {
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      if (!workout) return;
+      const prev = workout.sessions[workout.sessions.length - 1];
+      const copiedExercises = prev
+        ? prev.exercises.map(e => ({
+            id: uid("e"),
+            name: e.name,
+            sets: e.sets.map(s => ({ kg: s.kg, reps: s.reps }))
+          }))
+        : [];
+      const newSession = {
+        id: uid("s"),
+        date: new Date().toISOString().slice(0, 10),
+        exercises: copiedExercises
+      };
+      workout.sessions.push(newSession);
+      if (workout.sessions.length > 3) {
+        workout.sessions = workout.sessions.slice(-3);
+      }
+      saveData();
+      openSession(newSession.id);
     }
+    function deleteSession(id) {
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      if (!workout || !confirm("Seans silinsin mi?")) return;
+      workout.sessions = workout.sessions.filter(s => s.id !== id);
+      saveData(); render();
+    }
+    function openSession(id) { view.level = "session"; view.sessionId = id; render(); }
+    function goSessions() { view.level = "sessions"; view.sessionId = null; render(); }
 
     function addExercise() {
-      const w = getWorkout();
-      if (!w) return;
-      openPrompt("Yeni Hareket Adı", "", name => {
-        w.exercises.push({
-          id
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      const session = workout && workout.sessions.find(s => s.id === view.sessionId);
+      if (!session) return;
+      const name = prompt("Hareket adı:");
+      if (!name || !name.trim()) return;
+      session.exercises.push({ id: uid("e"), name: name.trim(), sets: [{ kg: 20, reps: 10 }] });
+      saveData(); render();
+    }
+    function deleteExercise(exId) {
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      const session = workout && workout.sessions.find(s => s.id === view.sessionId);
+      if (!session || !confirm("Hareket silinsin mi?")) return;
+      session.exercises = session.exercises.filter(e => e.id !== exId);
+      saveData(); render();
+    }
+    function addSet(exId) {
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      const session = workout && workout.sessions.find(s => s.id === view.sessionId);
+      const ex = session && session.exercises.find(e => e.id === exId);
+      if (!ex) return;
+      const last = ex.sets[ex.sets.length - 1] || { kg: 20, reps: 10 };
+      ex.sets.push({ kg: last.kg, reps: last.reps });
+      saveData(); render();
+    }
+    function updateSet(exId, idx, field, val) {
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      const session = workout && workout.sessions.find(s => s.id === view.sessionId);
+      const ex = session && session.exercises.find(e => e.id === exId);
+      if (!ex || !ex.sets[idx]) return;
+      ex.sets[idx][field] = Number(val) || 0;
+      saveData();
+    }
+    function deleteSet(exId, idx) {
+      const folder = state.folders.find(f => f.id === view.folderId);
+      const workout = folder && folder.workouts.find(w => w.id === view.workoutId);
+      const session = workout && workout.sessions.find(s => s.id === view.sessionId);
+      const ex = session && session.exercises.find(e => e.id === exId);
+      if (!ex) return;
+      ex.sets.splice(idx, 1);
+      saveData(); render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
